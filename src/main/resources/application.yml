@@ -1,0 +1,40 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: poc-orderflow
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+
+aws:
+  region: ${AWS_REGION:us-east-1}
+  endpoint-url: ${AWS_ENDPOINT_URL:http://localhost:4566}
+  access-key-id: ${AWS_ACCESS_KEY_ID:test}
+  secret-access-key: ${AWS_SECRET_ACCESS_KEY:test}
+
+orderflow:
+  dynamodb:
+    table-name: ${ORDERS_TABLE:orders}
+  sns:
+    order-topic-arn: ${ORDER_TOPIC_ARN:arn:aws:sns:us-east-1:000000000000:order-events}
+  queues:
+    inventory-url: ${INVENTORY_QUEUE_URL:http://localhost:4566/000000000000/order-inventory}
+    notification-url: ${NOTIFICATION_QUEUE_URL:http://localhost:4566/000000000000/order-notifications}
+  poll-delay-ms: ${SQS_POLL_DELAY_MS:1000}
+  poll-initial-delay-ms: ${SQS_POLL_INITIAL_DELAY_MS:1000}
+
+payment:
+  base-url: ${PAYMENT_BASE_URL:http://localhost:8090}
+
+security:
+  jwt:
+    issuer: ${JWT_ISSUER:https://issuer.example.com/}
+    jwk-set-uri: ${JWT_JWK_SET_URI:https://issuer.example.com/.well-known/jwks.json}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

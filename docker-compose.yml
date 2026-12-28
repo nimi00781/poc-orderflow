@@ -1,0 +1,17 @@
+services:
+  localstack:
+    build:
+      context: ./infra/localstack
+    ports:
+      - "4566:4566"
+    environment:
+      SERVICES: dynamodb,sns,sqs
+      AWS_DEFAULT_REGION: us-east-1
+      SQS_ENDPOINT_STRATEGY: path
+
+  mock-payment:
+    image: wiremock/wiremock:3.12.1
+    ports:
+      - "8090:8080"
+    volumes:
+      - "./infra/wiremock:/home/wiremock"
